@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mazen Hasan — Writer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,400&display=swap">
+<style>
+  :root { --bg:#F7F5F0; --fg:#1A1915; --muted:#6E6C65; --accent:#1B4D7C; --accent-h:#163D63; --surface:#EDEBE3; --border:rgba(26,25,21,0.10); --hero-bg:#0D1F31; --hero-fg:#EAE6DC; --hero-dim:rgba(234,230,220,0.55); --tag-bg:rgba(27,77,124,0.09); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#101010; --fg:#E4E0D6; --muted:#8A8880; --accent:#62AADB; --accent-h:#82C0EB; --surface:#1A1A17; --border:rgba(228,224,214,0.09); --hero-bg:#060D16; --hero-fg:#EAE6DC; --hero-dim:rgba(234,230,220,0.50); --tag-bg:rgba(98,170,219,0.11); color-scheme:dark; } }
+  :root[data-theme="dark"] { --bg:#101010; --fg:#E4E0D6; --muted:#8A8880; --accent:#62AADB; --accent-h:#82C0EB; --surface:#1A1A17; --border:rgba(228,224,214,0.09); --hero-bg:#060D16; --hero-fg:#EAE6DC; --hero-dim:rgba(234,230,220,0.50); --tag-bg:rgba(98,170,219,0.11); color-scheme:dark; }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--fg);font-family:'DM Sans',system-ui,sans-serif;font-size:1rem;line-height:1.65;-webkit-font-smoothing:antialiased}
+  body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--hero-bg);z-index:200}
+  nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:100;background:var(--hero-bg);border-bottom:1px solid rgba(255,255,255,0.07);display:flex;align-items:center;justify-content:space-between;padding:0.85rem max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+  .nav-name{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.1rem;font-weight:500;color:var(--hero-fg);letter-spacing:0.01em;text-decoration:none}
+  .nav-link{font-size:0.78rem;font-weight:500;letter-spacing:0.04em;color:var(--hero-fg);text-decoration:none;opacity:0.72;padding:0.38rem 0.9rem;border:1px solid rgba(255,255,255,0.28);border-radius:100px;transition:opacity 0.18s,border-color 0.18s}
+  .nav-link:hover{opacity:1;border-color:rgba(255,255,255,0.6)}
+  .hero{background:var(--hero-bg);text-align:center;padding:5.5rem max(24px,env(safe-area-inset-left,0px)) 6rem;padding-right:max(24px,env(safe-area-inset-right,0px))}
+  .hero-label{font-size:0.68rem;font-weight:500;letter-spacing:0.20em;text-transform:uppercase;color:var(--hero-dim);margin-bottom:1.6rem}
+  .hero h1{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(3.8rem,11vw,7.5rem);font-weight:300;line-height:0.95;letter-spacing:-0.01em;color:var(--hero-fg);text-wrap:balance;margin-bottom:2rem}
+  .hero-disciplines{display:flex;justify-content:center;align-items:center;gap:0.9rem;flex-wrap:wrap;margin-bottom:0.7rem}
+  .hero-disc{font-size:0.72rem;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:var(--hero-fg);opacity:0.75}
+  .hero-sep{width:3px;height:3px;border-radius:50%;background:var(--hero-dim);display:inline-block}
+  .hero-location{font-size:0.82rem;color:var(--hero-dim);margin-top:0.3rem}
+  .content{max-width:760px;margin:0 auto;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+  .section{padding:4rem 0;border-bottom:1px solid var(--border)}
+  .section:last-child{border-bottom:none}
+  .eyebrow{font-size:0.68rem;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:var(--accent);margin-bottom:0.5rem}
+  .section-title{font-family:'Cormorant Garamond',Georgia,serif;font-size:2.4rem;font-weight:400;line-height:1.1;text-wrap:balance;margin-bottom:1rem}
+  .section-desc{font-size:0.93rem;color:var(--muted);max-width:55ch;line-height:1.75;margin-bottom:2.5rem}
+  .about-text{font-size:1.08rem;line-height:1.82;max-width:62ch;color:var(--fg)}
+  .tags{display:flex;flex-wrap:wrap;gap:0.45rem;margin-top:1.8rem}
+  .tag{font-size:0.75rem;font-weight:500;padding:0.32rem 0.78rem;background:var(--tag-bg);color:var(--accent);border-radius:100px;letter-spacing:0.03em}
+  .poem-grid{display:grid;gap:1.4rem}
+  .poem-card{background:var(--surface);border-radius:10px;padding:2rem 2.2rem}
+  .poem-date{font-size:0.69rem;font-weight:500;letter-spacing:0.11em;text-transform:uppercase;color:var(--muted);margin-bottom:0.9rem}
+  .poem-title{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.5rem;font-weight:500;font-style:italic;margin-bottom:1.5rem;line-height:1.2}
+  .poem-title.untitled{font-style:normal;color:var(--muted);font-weight:400}
+  .poem-body{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.08rem;font-weight:400;line-height:2.0;color:var(--fg);white-space:pre-line}
+  .prose-box{background:var(--surface);border-radius:10px;padding:2rem 2.2rem}
+  .prose-label{font-size:0.68rem;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-bottom:0.85rem}
+  .prose-title{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.25rem;font-weight:500;font-style:italic;line-height:1.4;margin-bottom:1.4rem}
+  .prose-body{font-size:0.97rem;line-height:1.82;color:var(--fg);max-width:66ch}
+  .prose-body+.prose-body{margin-top:1.1rem}
+  .pub-list{display:flex;flex-direction:column;gap:0}
+  .pub-item{display:flex;gap:1.4rem;align-items:flex-start;padding:1.8rem 0;border-bottom:1px solid var(--border)}
+  .pub-item:last-child{border-bottom:none;padding-bottom:0}
+  .pub-ornament{font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--accent);min-width:1.6rem;line-height:1;margin-top:0.1rem;user-select:none}
+  .pub-title{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.2rem;font-weight:500;font-style:italic;margin-bottom:0.4rem;line-height:1.35}
+  .pub-meta{font-size:0.84rem;color:var(--muted);line-height:1.6}
+  .contact-block{margin-top:0.4rem}
+  .contact-intro{font-size:1rem;line-height:1.75;max-width:55ch;color:var(--muted);margin-bottom:1.8rem}
+  .contact-row{display:flex;align-items:baseline;gap:0.7rem;margin-bottom:0.9rem}
+  .contact-row-label{font-size:0.68rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);min-width:4rem}
+  .contact-row-val{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.18rem;color:var(--fg)}
+  .contact-row-val a{color:var(--accent);text-decoration:none}
+  .contact-row-val a:hover{text-decoration:underline}
+  footer{background:var(--hero-bg);color:var(--hero-dim);text-align:center;font-size:0.75rem;letter-spacing:0.06em;padding:2rem max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px));padding-bottom:max(2rem,env(safe-area-inset-bottom,0px));margin-top:2rem}
+  @media (max-width:480px){.hero h1{font-size:3.4rem}.poem-card{padding:1.5rem 1.3rem}.prose-box{padding:1.5rem 1.3rem}.pub-item{gap:0.9rem}.contact-row{flex-direction:column;gap:0.2rem}.contact-row-label{min-width:auto}}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav>
+  <span class="nav-name">Mazen Hasan</span>
+  <a class="nav-link" href="https://www.linkedin.com/in/mazen-hasan-63a496422" target="_blank" rel="noopener">LinkedIn →</a>
+</nav>
+<div class="hero">
+  <p class="hero-label">Writing Portfolio</p>
+  <h1>Mazen<br>Hasan</h1>
+  <div class="hero-disciplines">
+    <span class="hero-disc">Writer</span><span class="hero-sep"></span>
+    <span class="hero-disc">Poet</span><span class="hero-sep"></span>
+    <span class="hero-disc">Translator</span>
+  </div>
+  <p class="hero-location">València, Spain</p>
+</div>
+<div class="content">
+  <section class="section">
+    <p class="eyebrow">About</p>
+    <p class="about-text">I write across genres and languages — lyric poetry, critical theory, editorial copy, and Arabic–English translation — drawing on a background that moves between Syria and Spain, literary study, and professional practice. I hold an MA in Advanced English Studies from the Universitat de València, where my research examined post-regime Syrian digital discourse through Beckett, Foucault, and Said. I have five years' experience teaching English and two years in professional localization, subtitling, and translation between Arabic and English.</p>
+    <div class="tags">
+      <span class="tag">Poetry</span><span class="tag">Academic Writing</span><span class="tag">Content Writing</span>
+      <span class="tag">Arabic–English Translation</span><span class="tag">Proofreading &amp; Editing</span><span class="tag">Discourse Analysis</span>
+    </div>
+  </section>
+  <section class="section">
+    <p class="eyebrow">Creative Writing</p>
+    <h2 class="section-title">Poetry</h2>
+    <p class="section-desc">A selection of poems written in English. Full collection published and held in the Universitat de València library.</p>
+    <div class="poem-grid">
+      <article class="poem-card">
+        <p class="poem-date">December 2024</p>
+        <h3 class="poem-title">The Missing Link</h3>
+        <div class="poem-body">As I peer out into the grass
+And guilt begins to frame its tracks
+A staggering pain; oh so crass
+Yet who's to blame but my half-full glass?
+
+Would I have seen the light of day
+Had contentment been the famed cliché
+Or would I have roamed these meandering plains
+devoid of substance —
+A shell of my claims
+
+'Tis greed that coaxed me to complain!
+'Tis greed that coaxed me to complain!
+I wail and shriek at my defeat
+Beseeched the lord at heaven's gate:
+
+"To no avail" he sat and stared
+And on his feet I had been snared
+The likes of I he never spared
+And the Prodigal Son but a delirious tale
+
+What had nearly been an arm away—
+Light years far, to never give way
+And the only thing I'm doomed to be
+Is tantalized beyond my pleas
+
+Now behold and guffaw the fatal flaw I pay
+For the morsels I then protest have now decayed
+And I am blown asunder with a barren plate.</div>
+      </article>
+      <article class="poem-card">
+        <p class="poem-date">November 2023</p>
+        <h3 class="poem-title">The Dreaded Meal</h3>
+        <div class="poem-body">Teeter totter, goes my heart..
+Betwixt yearnin' n loathin' lay my fate — stark
+Oh Cupid, what power obtained in thee!
+To fling thy bow, and forfeit my plea?
+
+When thine is of light—
+Accost, and affright!
+When thine is of lust—
+Detest, and combust.
+Alas ~ my weary pendulum hath ceased.
+Amidst my envy and glum I freeze;
+
+'Tis but our destiny my feeble heart
+To drown in contemn so mercilessly impart?!
+
+Then ferry me 'cross the Acheron dear Hades
+Rustle up th' altar!" implore thy lady
+Cause 'Tis quite the feast I made thee!
+Amn't I quite the feast, dear Hades?
+
+For I heed of ye —
+"One's copious flesh shalt replete
+O'r hankering appetite till goodness cease."</div>
+      </article>
+      <article class="poem-card">
+        <p class="poem-date">August 2023</p>
+        <h3 class="poem-title untitled">Untitled</h3>
+        <div class="poem-body">What is it to live?
+Is it to twirl and twirl till your legs give out?
+To let the devilish chimes man your ear canals; ride out the waves of unbridled ecstasy
+Is it to mount the bridge of insurmountable hopelessness,
+To feel like you amount to something in this never-ending negative space..
+To physically palpate the opacity in the colossal translucent
+To be one with the kaleidoscope —
+Let it eat away at the lifeless static..
+to forget about the lifeness of life
+To try~
+
+Momentarily..</div>
+      </article>
+      <article class="poem-card">
+        <p class="poem-date">December 2022</p>
+        <h3 class="poem-title">The Calamity of Hope</h3>
+        <div class="poem-body">Like entangled wires at a faulty circuit
+We live in tandem for you dare not touch it
+Would you walk me through the eye of your storm
+Or let me cave in and hear me mourn
+Freedom is to be in thrall of your scorn
+Devouring the earth that swaddles my tomb
+Leading the map to my immutable doom
+But doom is but a cup of mead
+Will intoxicate my mind, then ripen my creed
+What seems to be over is yet to bloom
+Like meteor showers cascade at noon
+Your ebb, my angel, unmitigates my flow
+Because like Newton and his apple,
+We thrive on the blow.</div>
+      </article>
+    </div>
+  </section>
+  <section class="section">
+    <p class="eyebrow">Prose &amp; Analysis</p>
+    <h2 class="section-title">Academic Writing</h2>
+    <p class="section-desc">Excerpt from my MA thesis, submitted to the Facultat de Filologia, Traducció i Comunicació, Universitat de València, 2025–2026.</p>
+    <div class="prose-box">
+      <p class="prose-label">From the Conclusion · 19,340-word thesis</p>
+      <p class="prose-title">Aporetic Dystopia and Heterotopic Suspension in Post-Regime Syria:<br>A Re-Visit of <em>The Queue</em> and <em>Waiting for Godot</em></p>
+      <p class="prose-body"><em>The Queue</em> and <em>Waiting for Godot</em> are not two metaphors laid over Syria's condition from outside. They are its two structural modes, traceable in sixty-four percent of a corpus that did not set out to perform them, and the coding shows exactly where each one lives: coercive administration in one register, hopeful deferral in the other, and a third, recursive mode wherein the apparatus is merely renamed, in which both texts meet.</p>
+      <p class="prose-body">Syria's aporetic dystopia, through this evidence, is not a metaphor imposed on its digital discourse. It is a condition that discourse continues, in the majority of the comments where suspension is the subject at hand, to write for itself — structures of suspension, deferral, and disciplinary control enacted rather than merely described, literary phenomena in their own right rather than political commentary borrowing literary language for effect. This thesis's two research questions, answered separately and now together, converge on a single finding rather than a rhetorical unity imposed after the fact.</p>
+      <p class="prose-body">The corpus is a palimpsest of Beckett and Abdel Aziz to the precise extent that it empirically enacts their heterotopic structures, and it empirically enacts their structures because, for the Syrians producing it, there was never a metaphor here to begin with, only a heterotopic condition, lived and then written, in real time, by the people inside it.</p>
+    </div>
+  </section>
+  <section class="section">
+    <p class="eyebrow">Published Work</p>
+    <h2 class="section-title">Books &amp; Publications</h2>
+    <div class="pub-list">
+      <div class="pub-item">
+        <div class="pub-ornament">❧</div>
+        <div>
+          <p class="pub-title">Musings of the Unrequited</p>
+          <p class="pub-meta">Published poetry collection in English. Available in the physical library of Tishreen University, Latakia.</p>
+        </div>
+      </div>
+      <div class="pub-item">
+        <div class="pub-ornament">❧</div>
+        <div>
+          <p class="pub-title">MA Thesis — Universitat de València, 2026</p>
+          <p class="pub-meta"><em>Aporetic Dystopia and Heterotopic Suspension in Post-Regime Syria.</em><br>Supervised by Dr. Miguel Martínez López. Faculty of Philology, Translation and Communication.<br>Awarded <em>Sobresaliente</em>. Forthcoming in the Roderic UV open-access repository.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <p class="eyebrow">Get in Touch</p>
+    <h2 class="section-title">Contact</h2>
+    <p class="contact-intro">Available for content writing, copyediting, translation (Arabic–English), and editorial projects.</p>
+    <div class="contact-block">
+      <div class="contact-row"><span class="contact-row-label">Email</span><span class="contact-row-val"><a href="mailto:Mazen.c.hasan@gmail.com">Mazen.c.hasan@gmail.com</a></span></div>
+      <div class="contact-row"><span class="contact-row-label">LinkedIn</span><span class="contact-row-val"><a href="https://www.linkedin.com/in/mazen-hasan-63a496422" target="_blank" rel="noopener">linkedin.com/in/mazen-hasan-63a496422</a></span></div>
+      <div class="contact-row"><span class="contact-row-label">Location</span><span class="contact-row-val">València, Spain</span></div>
+    </div>
+  </section>
+</div>
+<footer>© 2026 Mazen Hasan</footer>
+</body>
+</html>
